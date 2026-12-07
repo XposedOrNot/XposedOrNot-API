@@ -1,4 +1,4 @@
-cryptography>=50.0.2
+cryptography>=51.0.0
 dnspython>=2.9.2
 dnstwist
 domcheck
