@@ -23,5 +23,5 @@ starlette>=1.11.2
 tld>=0.13.2
 typing-extensions>=4.16.0
 user-agents
-urllib3>=2.8.0
+urllib3>=2.8.1
 uvicorn>=0.58.0
