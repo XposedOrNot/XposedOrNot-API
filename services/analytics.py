@@ -526,6 +526,7 @@ def get_breaches_data(breaches: str) -> dict:
     """Returns a dictionary with the count of various types of exposed data in breaches"""
     try:
         breach_list = breaches.split(";")
+        current_year = datetime.utcnow().year
 
         # Initialize metrics structure
         metrics = {
@@ -565,28 +566,7 @@ def get_breaches_data(breaches: str) -> dict:
             "risk": [{"risk_label": "Low", "risk_score": 0}],
             "xposed_data": [],
             "yearwise_details": [
-                {
-                    "y2007": 0,
-                    "y2008": 0,
-                    "y2009": 0,
-                    "y2010": 0,
-                    "y2011": 0,
-                    "y2012": 0,
-                    "y2013": 0,
-                    "y2014": 0,
-                    "y2015": 0,
-                    "y2016": 0,
-                    "y2017": 0,
-                    "y2018": 0,
-                    "y2019": 0,
-                    "y2020": 0,
-                    "y2021": 0,
-                    "y2022": 0,
-                    "y2023": 0,
-                    "y2024": 0,
-                    "y2025": 0,
-                    "y2026": 0,
-                }
+                {f"y{year}": 0 for year in range(2007, current_year + 1)}
             ],
         }
 
@@ -616,7 +596,7 @@ def get_breaches_data(breaches: str) -> dict:
                     if breach_date := query_result.get("breached_date"):
                         date_list.append(breach_date.date())
                         year = breach_date.year
-                        if 2007 <= year <= 2026:
+                        if 2007 <= year <= current_year:
                             metrics["yearwise_details"][0][f"y{year}"] += 1
 
                     # Update password strength counters

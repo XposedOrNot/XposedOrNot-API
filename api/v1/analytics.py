@@ -1227,7 +1227,7 @@ async def get_breach_hierarchy_analytics(
         # Create year dictionaries dynamically from 2026 down to 2007
         year_dicts = {
             str(year): {"children": [], "description": str(year)}
-            for year in range(2026, 2006, -1)
+            for year in range(datetime.datetime.utcnow().year, 2006, -1)
         }
 
         # Process regular breaches
